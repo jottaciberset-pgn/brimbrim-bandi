@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bandi Brim</title>
+
+<style>
+
+body{
+  margin:0;
+  font-family:Arial;
+  background:black;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* 🔥 INTRO */
+.intro{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  background:black;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+  transition:0.6s ease;
+}
+
+.intro img{
+  width:340px;
+  animation:float 2.5s infinite ease-in-out;
+}
+
+@keyframes float{
+  50%{transform:translateY(-12px);}
+}
+
+.intro button{
+  margin-top:25px;
+  padding:8px 18px;
+  border:1px solid white;
+  border-radius:25px;
+  background:transparent;
+  color:white;
+  font-size:12px;
+  letter-spacing:2px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.intro button:hover{
+  background:white;
+  color:black;
+  transform:scale(1.05);
+}
+
+.hide{
+  opacity:0;
+  transform:scale(1.1);
+  pointer-events:none;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 15px;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+/* LOGO HEADER */
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.brand img{
+  width:42px;
+  height:42px;
+  object-fit:contain;
+}
+
+.brand span{
+  font-size:14px;
+  letter-spacing:3px;
+  font-weight:bold;
+  opacity:1;
+}
+
+/* LOGO GRANDE */
+.catalog-logo{
+  text-align:center;
+  padding:15px 0 5px 0;
+}
+
+.catalog-logo img{
+  width:280px;
+  animation:float 3s infinite ease-in-out;
+}
+
+/* 📦 GRID 3x3 */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  padding:15px;
+}
+
+.product{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:10px;
+  padding:10px;
+  text-align:center;
+}
+
+.product img{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:8px;
+}
+
+/* 🔥 BOTONES ROJOS BRIM */
+button{
+  margin-top:6px;
+  width:100%;
+  padding:8px;
+  border:none;
+  border-radius:8px;
+  background:#e10600;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+button:hover{
+  transform:scale(1.03);
+  background:#ff1a1a;
+}
+
+/* 🧺 CARRITO */
+.overlay{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,.6);
+  opacity:0;
+  visibility:hidden;
+  transition:.3s;
+}
+
+.overlay.active{
+  opacity:1;
+  visibility:visible;
+}
+
+.sheet{
+  position:fixed;
+  bottom:-500px;
+  width:100%;
+  background:#111;
+  border-top-left-radius:20px;
+  border-top-right-radius:20px;
+  padding:15px;
+  transition:.3s;
+  max-height:70vh;
+  overflow:auto;
+}
+
+.sheet.active{bottom:0;}
+
+.item{
+  display:flex;
+  justify-content:space-between;
+  padding:10px;
+  background:#222;
+  margin:5px 0;
+  border-radius:8px;
+}
+
+.delete{color:red;cursor:pointer;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:500px){
+  .grid{grid-template-columns:1fr;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🔥 INTRO -->
+<div class="intro" id="intro">
+  <img src="logo.png.jpeg">
+  <button onclick="enter()">ENTRAR</button>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+
+  <div class="brand">
+    <img src="logo2.png.jpeg">
+    <span>BANDI BRIM</span>
+  </div>
+
+  <div onclick="openCart()">🛒 <span id="count">0</span></div>
+
+</div>
+
+<!-- LOGO GRANDE -->
+<div class="catalog-logo">
+  <img src="logo2.png.jpeg">
+</div>
+
+<!-- 📦 CATÁLOGO 3x3 -->
+<div class="grid">
+
+  <div class="product">
+    <img src="gorra1.jpg.jpeg">
+    <h3>As</h3>
+    <p>$25</p>
+    <button onclick="add('Tactical',25)">Agregar</button>
+  </div>
+
+  <div class="product">
+    <img src="gorra2.jpg.webp">
+    <h3>New Era</h3>
+    <p>$30</p>
+    <button onclick="add('New Era',30)">Agregar</button>
+  </div>
+
+  <div class="product">
+    <img src="gorra3.jpg.webp">
+    <h3>Bandi Cap</h3>
+    <p>$28</p>
+    <button onclick="add('Bandi Cap',28)">Agregar</button>
+  </div>
+
+  <div class="product">
+    <img src="gorra4.jpg.webp">
+    <h3>Urban Black</h3>
+    <p>$27</p>
+    <button onclick="add('Urban Black',27)">Agregar</button>
+  </div>
+
+  <div class="product">
+    <img src="gorra5.jpg.webp">
+    <h3>Street Tactical</h3>
+    <p>$32</p>
+    <button onclick="add('Street Tactical',32)">Agregar</button>
+  </div>
+
+  <div class="product">
+    <img src="gorra1.jpg.jpeg">
+    <h3>New Era Pro</h3>
+    <p>$35</p>
+    <button onclick="add('New Era Pro',35)">Agregar</button>
+  </div>
+
+  <div class="product">
+    <img src="gorra2.jpg.webp">
+    <h3>BB Classic</h3>
+    <p>$26</p>
+    <button onclick="add('BB Classic',26)">Agregar</button>
+  </div>
+
+  <div class="product">
+    <img src="gorra3.jpg.webp">
+    <h3>Shadow Cap</h3>
+    <p>$29</p>
+    <button onclick="add('Shadow Cap',29)">Agregar</button>
+  </div>
+
+  <div class="product">
+    <img src="gorra4.jpg.webp">
+    <h3>Elite Brim</h3>
+    <p>$33</p>
+    <button onclick="add('Elite Brim',33)">Agregar</button>
+  </div>
+
+</div>
+
+<!-- CARRITO -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<div class="sheet" id="sheet">
+  <h3>Carrito</h3>
+  <div id="list"></div>
+  <p>Total: $<span id="total">0</span></p>
+
+  <a id="wa" target="_blank">
+    <button>WhatsApp</button>
+  </a>
+</div>
+
+<script>
+
+let cart=[];
+let names=[];
+
+/* ENTRAR */
+function enter(){
+  document.getElementById("intro").classList.add("hide");
+  setTimeout(()=>{
+    document.getElementById("intro").style.display="none";
+  },600);
+}
+
+/* CARRITO */
+function add(name,price){
+  cart.push(price);
+  names.push(name);
+  document.getElementById("count").innerText=cart.length;
+  render();
+}
+
+function render(){
+  let list=document.getElementById("list");
+  list.innerHTML="";
+
+  cart.forEach((p,i)=>{
+    list.innerHTML+=`
+      <div class="item">
+        <span>${names[i]} - $${p}</span>
+        <span class="delete" onclick="removeItem(${i})">❌</span>
+      </div>
+    `;
+  });
+
+  update();
+  whatsapp();
+}
+
+function removeItem(i){
+  cart.splice(i,1);
+  names.splice(i,1);
+  document.getElementById("count").innerText=cart.length;
+  render();
+}
+
+function update(){
+  let total=cart.reduce((a,b)=>a+b,0);
+  document.getElementById("total").innerText=total;
+}
+
+function openCart(){
+  document.getElementById("sheet").classList.add("active");
+  document.getElementById("overlay").classList.add("active");
+}
+
+function closeCart(){
+  document.getElementById("sheet").classList.remove("active");
+  document.getElementById("overlay").classList.remove("active");
+}
+
+/* WHATSAPP */
+function whatsapp(){
+  let msg="Pedido Bandi Brim:%0A";
+
+  names.forEach((n,i)=>{
+    msg+=`- ${n} $${cart[i]}%0A`;
+  });
+
+  let total=cart.reduce((a,b)=>a+b,0);
+
+  msg+=`Total: $${total}`;
+
+  document.getElementById("wa").href=
+  "https://wa.me/50765270109?text="+msg;
+}
+
+</script>
+
+</body>
+</html>
